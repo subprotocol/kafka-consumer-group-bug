@@ -1,0 +1,23 @@
+<!-- Changes in this xml is scanned and applied every 30 seconds -->
+<configuration scan="true" scanPeriod="30 seconds">
+    <!-- Stop output from logback package itself -->
+    <statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
+
+    <!-- Console appender -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>
+                %d{yyyy-MM-dd HH:mm:ss} %-5p %c:%line - %m%n
+            </Pattern>
+        </layout>
+    </appender>
+
+    <!-- Suppressing noisy logs -->
+    <!--logger name="org.apache.kafka" level="OFF" /-->
+    <logger name="kafka" level="OFF" />
+    <logger name="state.change" level="OFF" />
+
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>
